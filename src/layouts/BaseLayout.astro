@@ -21,11 +21,11 @@ const htmlLang = lang ?? Astro.currentLocale ?? SITE.lang;
 ---
 
 <!DOCTYPE html>
-<html lang={htmlLang} data-theme="light">
+<html lang={htmlLang}>
   <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://pagesmith-cdn.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link rel="preload" href="/_pagesmith/fonts/fraunces-300.woff2" as="font" type="font/woff2" crossorigin />
     <SEOHead
       title={title}
       description={description}
@@ -35,113 +35,115 @@ const htmlLang = lang ?? Astro.currentLocale ?? SITE.lang;
       noIndex={noIndex}
       canonicalUrl={canonicalUrl}
     />
+    <!-- Mark JS as enabled immediately -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
-  <body>
-    <div class="wrap">
+    <body data-ps="src/layouts/BaseLayout.astro:4vj8al">
       <Navigation />
-      <slot />
+      <main data-ps="src/layouts/BaseLayout.astro:yuyoow">
+        <slot />
+      </main>
       <Footer />
-    </div>
 
-    <!-- Script from reference HTML -->
-    <script is:inline>
-      (function () {
-        /* ---------- expanders ---------- */
-        function setExp(exp, open) {
-          exp.dataset.open = open ? "true" : "false";
-          var head = exp.querySelector(".exp-head");
-          if (head) head.setAttribute("aria-expanded", open ? "true" : "false");
+      <!-- Animation Styles -->
+      <style is:inline>
+        /* Scroll Reveal - Default: visible (for SEO & no-JS) */
+        .reveal,
+        .reveal-left,
+        .reveal-right,
+        .reveal-scale {
+          transition: opacity 0.8s ease-out, transform 0.8s ease-out;
         }
-        function syncReadLabel() {
-          var all = document.querySelectorAll(".exp");
-          var open = document.querySelectorAll('.exp[data-open="true"]').length;
-          var allOpen = open === all.length;
-          readLabel.textContent = allOpen ? "Collapse all" : "Open all";
-          readBtn.setAttribute("aria-pressed", allOpen ? "true" : "false");
-        }
-        document.querySelectorAll(".exp-head").forEach(function (head) {
-          head.addEventListener("click", function () {
-            var exp = head.closest(".exp");
-            setExp(exp, exp.dataset.open !== "true");
-            syncReadLabel();
-          });
-        });
 
-        /* ---------- slots ---------- */
-        document.querySelectorAll(".slot").forEach(function (slot) {
-          function toggle() {
-            var open = slot.dataset.open !== "true";
-            // close siblings for a clean single-open feel
-            slot.parentElement.querySelectorAll(".slot").forEach(function (s) {
-              s.dataset.open = "false"; s.setAttribute("aria-expanded", "false");
-            });
-            slot.dataset.open = open ? "true" : "false";
-            slot.setAttribute("aria-expanded", open ? "true" : "false");
+        /* Only hide when JS is enabled */
+        .js .reveal,
+        .js .reveal-left,
+        .js .reveal-right,
+        .js .reveal-scale {
+          opacity: 0;
+        }
+
+        .js .reveal { transform: translateY(30px); }
+        .js .reveal-left { transform: translateX(-30px); }
+        .js .reveal-right { transform: translateX(30px); }
+        .js .reveal-scale { transform: scale(0.95); }
+
+        /* Revealed state */
+        .js .reveal.active,
+        .js .reveal-left.active,
+        .js .reveal-right.active,
+        .js .reveal-scale.active {
+          opacity: 1;
+          transform: translate(0) scale(1);
+        }
+
+        /* Stagger Delays */
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+
+        /* Hover Effects */
+        .hover-lift {
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .hover-scale {
+          transition: transform 0.3s ease;
+        }
+
+        .hover-scale:hover {
+          transform: scale(1.05);
+        }
+
+        .hover-glow {
+          transition: box-shadow 0.3s ease;
+        }
+
+        .hover-glow:hover {
+          box-shadow: 0 0 20px color-mix(in srgb, var(--color-primary) 40%, transparent);
+        }
+
+        /* Reduced Motion Support */
+        @media (prefers-reduced-motion: reduce) {
+          .reveal,
+          .reveal-left,
+          .reveal-right,
+          .reveal-scale,
+          .hover-lift,
+          .hover-scale,
+          .hover-glow {
+            transition: none !important;
+            opacity: 1 !important;
+            transform: none !important;
           }
-          slot.addEventListener("click", toggle);
-          slot.addEventListener("keydown", function (e) {
-            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
-          });
-        });
-
-        /* ---------- open-all / collapse-all ---------- */
-        var readBtn = document.getElementById("readmode");
-        var readLabel = document.getElementById("readmode-label");
-        var allOpen = false;
-        readBtn.addEventListener("click", function () {
-          allOpen = !allOpen;
-          document.querySelectorAll(".exp").forEach(function (exp) { setExp(exp, allOpen); });
-          readLabel.textContent = allOpen ? "Collapse all" : "Open all";
-          readBtn.setAttribute("aria-pressed", allOpen ? "true" : "false");
-        });
-
-        /* ---------- theme toggle ---------- */
-        var root = document.documentElement;
-        var themeBtn = document.getElementById("theme");
-        var icon = document.getElementById("theme-icon");
-        var sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>';
-        var moon = '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>';
-        themeBtn.addEventListener("click", function () {
-          var light = root.getAttribute("data-theme") === "light";
-          root.setAttribute("data-theme", light ? "dark" : "light");
-          icon.innerHTML = light ? moon : sun;
-        });
-
-        /* ---------- reveal on scroll ---------- */
-        var revealEls = document.querySelectorAll("section > .col, .slots-grid");
-        revealEls.forEach(function (el) { el.classList.add("reveal"); });
-        if ("IntersectionObserver" in window) {
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-          }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
-          revealEls.forEach(function (el) { io.observe(el); });
-        } else {
-          revealEls.forEach(function (el) { el.classList.add("in"); });
         }
+      </style>
 
-        /* ---------- stepper active state ---------- */
-        var stepIds = ["fullness","fountain","want","ache","turn","riverbed","feast","objections"];
-        var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
-        var sections = stepIds.map(function (id) { return document.getElementById(id); });
-        function activate(id) {
-          steps.forEach(function (s) {
-            s.classList.toggle("active", s.getAttribute("href") === "#" + id);
-          });
-        }
-        if ("IntersectionObserver" in window) {
-          var spy = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) { if (e.isIntersecting) activate(e.target.id); });
-          }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
-          sections.forEach(function (s) { if (s) spy.observe(s); });
-        }
-        // keep active step scrolled into view in the horizontal nav
-        var stepper = document.getElementById("stepper");
-        steps.forEach(function (s) {
-          s.addEventListener("click", function () {
-            setTimeout(function () { s.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); }, 50);
-          });
-        });
-      })();
-    </script>
-  </body>
-</html>
+      <!-- Scroll Reveal Script -->
+      <script is:inline>
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+              }
+            });
+          },
+          {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+          }
+        );
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale')
+          .forEach((el) => revealObserver.observe(el));
+      </script>
+    </body>
+  </html>

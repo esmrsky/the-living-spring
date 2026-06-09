@@ -1,22 +1,145 @@
-<header class="topbar">
-  <div class="brand">The&nbsp;Living&nbsp;<b>Spring</b></div>
-  <div class="controls">
-    <button class="btn" id="readmode" aria-pressed="false"><span id="readmode-label">Open all</span></button>
-    <button class="btn" id="theme" aria-label="Toggle theme">
-      <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
-    </button>
+---
+// Navigation - Double-deck header for The Living Spring
+import Container from '@/components/Container.astro';
+import { SITE } from '@/config/site';
+
+const navLinks = [
+  { href: '#the-fullness', label: '01 THE FULLNESS' },
+  { href: '#the-fountain', label: '02 THE FOUNTAIN' },
+  { href: '#what-you-want', label: '03 WHAT YOU WANT' },
+  { href: '#the-ache', label: '04 THE ACHE' },
+  { href: '#how-the-heart-turns', label: '05 HOW THE HEART TURNS' },
+  { href: '#the-riverbed', label: '06 THE RIVERBED' },
+  { href: '#the-feast', label: '07 THE FEAST' },
+  { href: '#honest-objections', label: '08 HONEST OBJECTIONS' }
+];
+---
+
+<header id="navbar" class="sticky top-0 z-40 bg-background/78 backdrop-blur-lg border-b border-foreground/8 transition-colors duration-300" data-ps="src/components/Navigation.astro:dt8k87">
+  <!-- Top Row -->
+  <nav class="py-[13.6px] px-6 md:px-12 flex justify-between items-center" data-ps="src/components/Navigation.astro:m59h3b">
+    <a href="/" class="text-[16px] md:text-lg font-mono font-semibold tracking-[0.15em] text-foreground no-underline uppercase hover:text-accent transition-colors" data-ps="src/components/Navigation.astro:kd8n5y">
+      {SITE.name}
+    </a>
+
+    <div class="flex items-center gap-4 md:gap-6" data-ps="src/components/Navigation.astro:gqvsdc">
+      <button
+        id="open-all-button"
+        type="button"
+        class="rounded-full py-2 px-5 text-[14px] tracking-[0.08em] uppercase font-mono border border-foreground/22 text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-all duration-300"
+       data-ps="src/components/Navigation.astro:open-all">
+        Open all
+      </button>
+      
+      <button class="p-2 text-muted-foreground hover:text-foreground transition-colors" aria-label="Toggle theme" data-ps="src/components/Navigation.astro:5ds6">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
+
+      <button
+        id="mobile-menu-button"
+        type="button"
+        class="md:hidden p-2 text-foreground"
+        aria-label="Toggle menu"
+       data-ps="src/components/Navigation.astro:5ds1">
+        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Bottom Row: Scrollspy (Desktop) -->
+  <div class="hidden md:flex border-t border-foreground/5 py-3 px-6 md:px-12 justify-center gap-8 overflow-x-auto whitespace-nowrap scrollbar-hide" data-ps="src/components/Navigation.astro:scrollspy">
+    {navLinks.map(link => (
+      <a 
+        href={link.href} 
+        class="nav-link text-[14px] font-sans font-medium uppercase tracking-[0.08em] text-muted-foreground hover:text-foreground transition-colors relative pb-1"
+        data-section={link.href.replace('#', '')}
+       data-ps="src/components/Navigation.astro:kd8n5t">
+        {link.label}
+      </a>
+    ))}
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-background border-t border-foreground/10 py-6 px-6 shadow-xl" data-ps="src/components/Navigation.astro:gqvsdd">
+    <div class="flex flex-col gap-6" data-ps="src/components/Navigation.astro:gqvsde">
+      {navLinks.map(link => (
+        <a href={link.href} class="text-[14px] font-sans font-medium uppercase tracking-[0.08em] text-muted-foreground hover:text-accent transition-colors" data-ps="src/components/Navigation.astro:kd8n5s">{link.label}</a>
+      ))}
+    </div>
   </div>
 </header>
 
-<nav class="stepper" id="stepper" aria-label="Sections">
-  <div class="stepper-inner">
-    <a class="step" href="#fullness"><span>01</span> 🌾 The fullness</a>
-    <a class="step" href="#fountain"><span>02</span> ⛲ The fountain</a>
-    <a class="step" href="#want"><span>03</span> 🍷 What you want</a>
-    <a class="step" href="#ache"><span>04</span> 🥀 The ache</a>
-    <a class="step" href="#turn"><span>05</span> 🔥 How the heart turns</a>
-    <a class="step" href="#riverbed"><span>06</span> 🏞️ The riverbed</a>
-    <a class="step" href="#feast"><span>07</span> 🍞 The feast</a>
-    <a class="step" href="#objections"><span>08</span> 🤔 Honest objections</a>
-  </div>
-</nav>
+<style>
+  .nav-link.active {
+    color: var(--color-foreground);
+  }
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-accent);
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
+
+<script is:inline>
+  const header = document.getElementById('navbar');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('section[id]');
+  const openAllBtn = document.getElementById('open-all-button');
+
+  // Scrollspy logic
+  function onScroll() {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      if (window.pageYOffset >= sectionTop - 150) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('data-section') === current) {
+        link.classList.add('active');
+      }
+    });
+
+    if (window.scrollY > 50) {
+      header?.classList.replace('bg-background/78', 'bg-background/90');
+    } else {
+      header?.classList.replace('bg-background/90', 'bg-background/78');
+    }
+  }
+
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+
+  // Mobile menu toggle
+  const mobileMenuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  mobileMenuButton?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+
+  // Open all accordions
+  openAllBtn?.addEventListener('click', () => {
+    const details = document.querySelectorAll('details');
+    const isAnyClosed = Array.from(details).some(d => !d.open);
+    details.forEach(d => d.open = isAnyClosed);
+    openAllBtn.textContent = isAnyClosed ? 'Close all' : 'Open all';
+  });
+</script>

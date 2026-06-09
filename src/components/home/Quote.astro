@@ -1,8 +1,27 @@
-<section class="epigraph">
-  <div class="col">
-    <div class="verse big">
-      <p>“They feast on the abundance of your house, and you give them drink from the river of your delights. For with you is the fountain of life; in your light do we see light.”</p>
-      <cite>Psalm 36:8–9</cite>
+---
+import Container from '@/components/Container.astro';
+
+interface Props {
+  text: string;
+  citation: string;
+}
+
+const { text, citation } = Astro.props;
+---
+
+<section id="scripture-quote" class="py-[60.8px] px-6" data-ps="src/components/home/Quote.astro:quote">
+  <Container class="max-w-[672px]">
+    <div class="border-t border-foreground/10 mb-12" data-ps="src/components/home/Quote.astro:myw8dk"></div>
+    
+    <div class="text-center" data-ps="src/components/home/Quote.astro:myw8dl">
+      <blockquote class="text-[30.4px] font-serif italic font-light leading-[1.38] text-foreground mb-6">
+        {text}
+      </blockquote>
+      <cite class="not-italic text-[11px] font-mono tracking-[0.2em] text-muted-foreground uppercase">
+        {citation}
+      </cite>
     </div>
-  </div>
+
+    <div class="border-b border-foreground/10 mt-12" data-ps="src/components/home/Quote.astro:myw8dm"></div>
+  </Container>
 </section>
