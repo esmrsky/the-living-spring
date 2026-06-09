@@ -1,0 +1,67 @@
+---
+import Container from '@/components/Container.astro';
+
+interface Accordion {
+  label: string;
+  content: string;
+}
+
+interface Props {
+  id: string;
+  label: string;
+  title: string;
+  body: string;
+  accordions?: Accordion[];
+  hasGradient?: boolean;
+}
+
+const { id, label, title, body, accordions = [], hasGradient = false } = Astro.props;
+---
+
+<section 
+  id={id} 
+  class={`py-[112px] px-6 ${hasGradient ? 'bg-gradient-to-b from-primary/5 to-transparent' : ''}`}
+  data-ps={`src/components/home/Movement.astro:${id}`}
+>
+  <Container class="max-w-[640px]">
+    <div class="mb-6" data-ps="src/components/home/Movement.astro:cbp1o0">
+      <p class="text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-muted-foreground" data-ps="src/components/home/Movement.astro:9k6xm8">
+        — {label}
+      </p>
+    </div>
+
+    <h2 class="text-[48px] font-serif leading-[1.1] mb-8 font-light tracking-tight" data-ps="src/components/home/Movement.astro:yx23t">
+      {title}
+    </h2>
+
+    <div class="text-[21.12px] leading-[1.6] text-foreground mb-12 prose-custom" data-ps="src/components/home/Movement.astro:cbp1o1">
+      {body && <Fragment set:html={body.replace(/\n/g, '<br />')} />}
+      <slot />
+    </div>
+
+    {accordions.length > 0 && (
+      <div class="space-y-4" data-ps="src/components/home/Movement.astro:cbp1o2">
+        {accordions.map(acc => (
+          <details class="group">
+            <summary class="flex items-center justify-between border border-foreground/15 rounded-lg p-6 cursor-pointer hover:bg-foreground/[0.02] transition-colors">
+              <span class="text-[12px] font-mono uppercase tracking-[0.1em] text-muted-foreground" data-ps="src/components/home/Movement.astro:uih36c">
+                {acc.label}
+              </span>
+              <span class="text-foreground/40 group-open:rotate-45 transition-transform" data-ps="src/components/home/Movement.astro:uih36d">+</span>
+            </summary>
+            <div class="p-8 text-[18px] leading-[1.6] text-muted-foreground border-x border-b border-foreground/10 rounded-b-lg -mt-2 bg-foreground/[0.01]" data-ps="src/components/home/Movement.astro:cbp1o3">
+              <Fragment set:html={acc.content.replace(/\n/g, '<br />')} />
+            </div>
+          </details>
+        ))}
+      </div>
+    )}
+  </Container>
+</section>
+
+<style>
+  .prose-custom :global(strong) {
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+</style>

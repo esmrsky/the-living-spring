@@ -1,0 +1,203 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/home/Hero.astro';
+import Quote from '@/components/home/Quote.astro';
+import Movement from '@/components/home/Movement.astro';
+import Slots from '@/components/home/Slots.astro';
+import Objections from '@/components/home/Objections.astro';
+import { SITE } from '@/config/site';
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": SITE.title,
+  "description": SITE.description,
+  "url": SITE.url
+};
+---
+
+<BaseLayout title={SITE.title} description={SITE.description} jsonLd={jsonLd}>
+  <Hero 
+    meta="— A FIELD GUIDE TO FULLNESS · MMXXVI"
+    title="You were made to be full."
+    subtitle="Not by managing your needs one app at a time — but by being filled, all at once, from a source that doesn't run dry."
+    accent="There is a spring under everything you have ever wanted."
+    description="This starts with the ache you already know — the looking that never quite lands — and walks toward the thing it was always pointing at. Read the short version straight through. Open the panels when you want the verses, the picture, and the full frame."
+  />
+
+  <Quote 
+    text="“They feast on the abundance of your house, and you give them drink from the river of your delights. For with you is the fountain of life; in your light do we see light.”"
+    citation="PSALM 36:8"
+  />
+
+  <Movement 
+    id="the-short-version"
+    label="THE SHORT VERSION"
+    title="🌱 Honestly? It's good news, and it's simple."
+    body=""
+    hasGradient={true}
+    accordions={[
+      {
+        label: "GO DEEPER — If you want the arc: It begins full, and it ends fuller",
+        content: "It began whole. One garden where work and worship and body and people and meaning were a single life — every need met by its proper source, all at once.<br/><br/>It fractured — first in Eden, then again when modernity pulled every need apart and handed each one to a separate vendor. That's the ache you live in. But the story doesn't end at the fracture, and it was never going to. It ends in a city that is also a garden that is also a temple, where the fountain is in the middle of the street and the leaves are for healing.<br/><br/>The way back was never a better strategy or a cleaner app. It's a person, a table, a people, a rhythm — dependence put back where it belongs. The seven movements below trace how the fullness is offered, and how a heart learns to want it again."
+      }
+    ]}
+  >
+    <p class="mb-4" data-ps="src/pages/index.astro:b4j7xd">You have real needs. You were made to be filled — by God, by people, by a place, by good work. There is a <em>fountain</em> all of it flows from, and his name is Jesus. Everything thin you've ever reached for was reaching, badly, for him.</p>
+    <p data-ps="src/pages/index.astro:b4j7xc">You could stop right there — that's the whole gospel of it. But if you want to see <em>why</em> the real thing satisfies where the substitute can't, and how a heart actually turns toward it, that's what the rest is for.</p>
+  </Movement>
+
+  <Movement 
+    id="the-fullness"
+    label="01 . THE FULLNESS"
+    title="🌾 You have tasted this. That's the whole argument."
+    body=""
+    accordions={[
+      {
+        label: "GO DEEPER — The nervous system already knows the difference",
+        content: "The good version leaves a physiological signature. A face that's genuinely glad to see you settles your whole system — the body co-regulates against another safe body in a way no screen can fake. Awe — a night sky, a cathedral, a piece of music that opens the floor under you — quiets the chattering self; in the research it shrinks self-focus and measurably increases generosity and humility. Deep work pulls you under until time disappears. None of these can be bought, scheduled between meetings, or rushed. They can only be <em>received</em>, and the body knows the difference even when the mind has forgotten.<br/><br/><strong>Honest about the science:</strong> co-regulation, awe, and flow are real and well-studied. The claim that they point past themselves to God is exactly that — a claim, made in the open, not something the research proves. Hold it lightly here; the seventh movement is where it gets argued."
+      },
+      {
+        label: "IN SCRIPTURE — Placed in a garden, given everything at once",
+        content: "Scripture never treats human need as embarrassing. The first humans are <em>given</em> — a garden, food, work, marriage, place, rhythm, speech, blessing, presence — all in one frame. No separate gym, no separate temple, no separate marketplace.<br/><br/>\"The Lord God planted a garden in Eden... and out of the ground made to spring up every tree that is pleasant to the sight and good for food.\"<br/><br/>Genesis 2:8–9<br/><br/>Pleasant to the sight <em>and</em> good for food. Beauty and nourishment in the same tree. The integration is the architecture — and everything that follows is the long story of getting it back."
+      }
+    ]}
+  >
+    <p class="mb-4" data-ps="src/pages/index.astro:b4j7xb">A long table in a warm kitchen. The people who know your worst stories and saved you a seat anyway. Bread torn, not sliced. Someone refilling your glass before you ask. A child asleep on a coat in the next room. Outside, the dark; inside, no hurry to be anywhere else. You weren't optimizing anything. You were <em>full</em> — and for a while the wanting just stopped.</p>
+    <p data-ps="src/pages/index.astro:b4j7xa">That hour wasn't a luxury bolted onto real life. It <em>was</em> real life, in the shape it was built to have: body, belonging, meaning, rest, and presence all met in one act, by their proper sources, at the same time. The word for that isn't self-sufficiency. It's <em>rightly ordered dependence</em> — and you are wired for it down to the nervous system.</p>
+  </Movement>
+
+  <Movement 
+    id="the-fountain"
+    label="02 . THE FOUNTAIN"
+    title="⛲ Every good thing is a stream. He is the source."
+    body=""
+    accordions={[
+      {
+        label: "IN SCRIPTURE — The fountain, the bread, the vine, the light",
+        content: "“If anyone thirsts, let him come to me and drink. Whoever believes in me... out of his heart will flow rivers of living water.”<br/><br/>John 7:37–38<br/><br/>“I am the vine; you are the branches. Whoever abides in me and I in him, he it is that bears much fruit.”<br/><br/>John 15:5<br/><br/>Notice what a branch does: nothing strenuous. It abides. The fruit comes because it stays connected to a life it is not generating on its own. That is the opposite of self-management — and it is the only thing that has ever produced fruit that lasts."
+      },
+      {
+        label: "GO DEEPER — Why the source can give without emptying",
+        content: "Everything in the attention economy runs on scarcity — your time, your money, your finite attention, divided and sold. A spring runs the other way. It gives <em>because</em> it is full, not to get something back, and it isn't depleted by being drunk from. That's the structural difference between a source and a market: the market needs your return; the source simply offers. You can rest in the second in a way you can never rest in the first."
+      }
+    ]}
+  >
+    <p class="mb-8" data-ps="src/pages/index.astro:b4j7x9">Here is the turn the whole field guide rests on. The warm table, the steady friend, the work that mattered, the rest that actually restored — these are not rivals to God you have to choose against. They are <em>tributaries</em>. Trace any river of real delight far enough upstream and you arrive at the same spring: a God who is himself the life, the bread, the light, the living water, and who gives himself away without running low.</p>
+    <div class="border-l-2 border-accent pl-6 py-2 mb-8" data-ps="src/pages/index.astro:2b7xnl">
+      <p class="font-serif italic text-[24px] text-foreground font-medium" data-ps="src/pages/index.astro:b4j7x8">He did not come to make your life thinner. He came that you "may have life, and have it <em>abundantly</em>."</p>
+    </div>
+    <p data-ps="src/pages/index.astro:b4j7x7">This is why goodness, not warning, is what actually moves people. You don't turn toward an absence. You turn toward a face. And the face on offer is not a manager handing you a better protocol — it's a host setting a table, a vine offering to carry the fruit you were never meant to manufacture alone.</p>
+  </Movement>
+
+  <Slots />
+
+  <Movement 
+    id="the-ache"
+    label="04 . THE ACHE"
+    title="🥀 The longing is real. So is the thing that broke."
+    body=""
+    accordions={[
+      {
+        label: "IN SCRIPTURE — The first picture of the break is hiding",
+        content: "“And they heard the sound of the Lord God walking in the garden in the cool of the day, and the man and his wife hid themselves.”<br/><br/>Genesis 3:8<br/><br/>The first disintegration in the Bible isn't a violent act. It's <em>hiding</em> — withdrawal from the presence that filled everything. Four communions — with God, with each other, with the body, with the created order — rupture in a single chapter. Every form of modern loneliness is a footnote on that scene. Which means the cure is not a technique. It's the end of hiding."
+      },
+      {
+        label: "IF YOU WANT THE ANATOMY — How a thin thing keeps you coming back",
+        content: "The mechanism is simple and worth seeing once, so you can stop blaming your willpower for it. A real need gets cut off from its source and becomes a market. The thin substitute is built to be <em>close enough to feel helpful, weak enough that the hunger returns</em> — because in an attention economy, a satisfied person is a lost customer. Relief without restoration, on a loop. None of it requires a villain; it only needs the path of least resistance to point away from the source.<br/><br/>That's the whole anatomy of the counterfeit. It's the diagnosis, and it's true — but it was never the point. The point is the fountain it's been imitating. Don't make a home in the diagnosis; <strong>insight is a door, not a room</strong>."
+      }
+    ]}
+  >
+    <p class="mb-4" data-ps="src/pages/index.astro:b4j7x6">If the fullness is so good, why does almost no one live in it? Because the integration broke — and naming that honestly is part of how the longing wakes up. Not to make you cynical. Just to name the homesickness you already feel.</p>
+    <p class="mb-8" data-ps="src/pages/index.astro:b4j7x5">For most of history the slots filled each other: one shared meal fed the body, bonded the group, built competence, and put you in contact with something larger — all at once. Then modernity pulled the slots apart and handed each one to a specialized vendor, optimized to hit that single slot harder than anything in nature ever could, and stripped of everything else. So every slot gets touched constantly and stays half-full forever. The signals aren't fake. They're just <em>thin</em> — and thin is exactly what leaves you hungry an hour later.</p>
+    <p class="text-[24px] italic text-accent font-medium" data-ps="src/pages/index.astro:b4j7x4">You are not addicted. You are <em>homesick</em> — for a fullness you've tasted and can't quite get back to alone.</p>
+  </Movement>
+
+  <Movement 
+    id="how-the-heart-turns"
+    label="05 . HOW THE HEART TURNS"
+    title="🔥 You don't fight the old love. A greater one displaces it."
+    body=""
+    accordions={[
+      {
+        label: "GO DEEPER — What the brain says about changing desire",
+        content: "<strong>What's solid:</strong> habits live in the basal ganglia as cue–routine–reward loops, and repetition genuinely builds them. That's the real substrate under every protocol. But that machinery governs behavior, not wanting — which is why willpower alone is fragile and prone to relapse: the brain's underlying valuation hasn't moved.<br/><br/><strong>What actually moves wanting</strong> is closer to displacement than suppression: a new experience vivid enough that the old reward loses its relative pull, and — more deeply — emotionally charged experiences that can rewrite an old emotional learning rather than just building a counter-habit beside it.<br/><br/><strong>Where I'm bridging, not reporting:</strong> the habit and valuation science is established. Reconsolidation — a reactivated memory becoming briefly editable by an experience that contradicts it — is real in the lab, but its translation to deep human change is promising and <em>contested</em>, with mixed replication. So take \"a greater love rewrites the old one\" as a strong working analogy, not a settled mechanism."
+      },
+      {
+        label: "IN SCRIPTURE — Transformation by beholding, not by striving",
+        content: "“Beholding the glory of the Lord, [we] are being transformed into the same image from one degree of glory to another.”<br/><br/>2 Corinthians 3:18<br/><br/>“I will give you a new heart... I will put my Spirit within you, and cause you to walk in my statutes.”<br/><br/>Ezekiel 36:26–27<br/><br/>Notice the order in the second one: Spirit, then new heart, then walking. Behavior is downstream of desire, and desire is downstream of encounter. You can't reverse-engineer it from the bottom. You behold, and you are changed — and the changed life follows like a wake behind a boat."
+      }
+    ]}
+  >
+    <p class="mb-4" data-ps="src/pages/index.astro:b4j7wi">Here's the question under everything: how does a person actually change? Two answers get offered. One is the protocol — discipline, systems, willpower, the right morning routine. It builds real habits, and it has a ceiling: it can change what you <em>do</em> while leaving what you <em>want</em> exactly as it was. That's the white-knuckle life, and it's exhausting because it's a war against your own desire.</p>
+    <p class="mb-8" data-ps="src/pages/index.astro:b4j7wh">The other answer is older and goes deeper. You don't defeat a love by arguing against it or gritting your teeth. You <em>displace</em> it — with a greater one. The drunkard doesn't quit by hating the bottle; he quits when something he loves more finally crowds it out. Taste the real thing, and the thin thing loses its grip on its own, without a fight. <em>That's</em> why goodness leads to repentance and warning rarely does.</p>
+    <p class="italic text-[22px] text-foreground border-l border-foreground/20 pl-4 py-1" data-ps="src/pages/index.astro:b4j7wg">“Oh, taste and see that the Lord is good.” Sight first. The turning follows the tasting.</p>
+  </Movement>
+
+  <Movement 
+    id="the-riverbed"
+    label="06 . THE RIVERBED"
+    title="🏞️ Affection is the engine. Practice is the riverbed."
+    body=""
+    accordions={[
+      {
+        label: "GO DEEPER — Nine re-integration moves you can run inside modernity",
+        content: "<strong>The family table:</strong> A shared meal at home with the same people most nights fills body, connection, belonging, meaning, and rest in one practice. The highest-leverage move most people have -- and it's free.<br/><br/><strong>Sabbath:</strong> One day where work stops, family gathers, worship happens, bodies rest, meals slow. Not a productivity hack -- a practice with three and a half millennia behind it.<br/><br/><strong>Walk when you can:</strong> Movement, attention, neighborhood, the chance to be seen by someone who recognizes you. The car erases all of those; walking restores them.<br/><br/><strong>Stay in your place:</strong> Belonging is built by time-in-place. Be the family at the same church for fifteen years. Be known at the diner. Modernity says move for the career; re-integration says stay.<br/><br/><strong>Multi-generational proximity:</strong> Live near family when you can. The isolated nuclear household is a recent experiment, and a lonely one.<br/><br/><strong>Hospitality:</strong> Have people in your home, around your table, regularly. The cost of integration collapses when it happens in a kitchen instead of a venue.<br/><br/><strong>Embedded church:</strong> Not church-as-Sunday-module -- church as people you actually do life with: eat with, suffer with, raise kids alongside, bury, marry. The body, not the brand.<br/><br/><strong>Work with your hands:</strong> Cook, garden, fix, build, make. Embodied competence fills slots knowledge work alone cannot reach.<br/><br/><strong>Sing with people:</strong> Liturgy, hymns, jam sessions, kitchen sing-alongs. One of the most slot-dense activities still available -- and most adults haven't done it in years.<br/><br/>The pattern across all of them: they require constraint. You have to limit your options to belong to anything. What modernity called constraint was actually scaffolding."
+      },
+      {
+        label: "THE NECESSARY WARNING — Encounter without root withers — the sower",
+        content: "“Other seeds fell on rocky ground... and immediately they sprang up... but when the sun rose they were scorched, and since they had no root, they withered away.”<br/><br/>Matthew 13:5–6<br/><br/>This is the corrective to romanticizing the encounter. The seed that springs up fastest and dies is the one with no root — the emotional high with no practice to hold it. So the practices aren't optional add-ons to the encounter. They're how the encounter survives the next dry week. Desire lights it; root keeps it alive.<br/><br/><strong>One caution that matters more than the rest:</strong> constraint heals only when it's freely chosen and life-giving. The same words — stay, belong, submit, don't leave — are exactly how controlling families and churches keep people. If the place you're in is harming you, the re-integrating move is not to stay. The goal was never bondage; it was belonging you'd choose again with your eyes open."
+      }
+    ]}
+  >
+    <p class="mb-8" data-ps="src/pages/index.astro:b4j7wf">So is it all encounter and no effort? No — and this is where the protocol comes back in, rightly ordered. The new desire is the water. Practices are the riverbed that gives it somewhere to flow. You don't manufacture the spring by digging the channel; but a spring with no channel just floods and evaporates. The practices below aren't a willpower program to <em>create</em> the love. They're how you stay in the path of the thing you've already begun to want.</p>
+    <p class="mb-10" data-ps="src/pages/index.astro:b4j7we">The pattern across all of them is re-aggregation: choose the activities that fill many slots at once. Dinner with people you love fills six slots in one act, and is harder to schedule than delivery, which fills one. Worship in a real body of people fills meaning, connection, transcendence, and rhythm together. These are slower, more embodied, more local, more inconvenient — which is exactly what the attention economy is built against, and exactly why they heal.</p>
+
+    <div class="border border-accent/20 rounded-lg p-8 bg-[rgba(197,72,26,0.03)] mb-8 shadow-sm" data-ps="src/pages/index.astro:2b7xnm">
+      <h4 class="text-[12px] font-mono font-bold uppercase tracking-[0.15em] text-accent mb-6" data-ps="src/pages/index.astro:gpk8hk">START HERE THIS WEEK</h4>
+      <ul class="space-y-4 text-[16.5px] leading-[1.5] text-foreground">
+        <li class="flex items-start" data-ps="src/pages/index.astro:9b5tp9"><span class="text-accent mr-3 font-bold mt-1" data-ps="src/pages/index.astro:m1wpq5">—</span><span data-ps="src/pages/index.astro:m1wpq4">Put the instrument on a stand in the living room. Charge the phone in the kitchen.</span></li>
+        <li class="flex items-start" data-ps="src/pages/index.astro:9b5tpa"><span class="text-accent mr-3 font-bold mt-1" data-ps="src/pages/index.astro:m1wppi">—</span><span data-ps="src/pages/index.astro:m1wpph">Eat one slow meal with people, no screens, no hurry.</span></li>
+        <li class="flex items-start" data-ps="src/pages/index.astro:9b5tpb"><span class="text-accent mr-3 font-bold mt-1" data-ps="src/pages/index.astro:m1wppg">—</span><span data-ps="src/pages/index.astro:m1wppf">Find one form of worship that requires your body to be in a room with other bodies.</span></li>
+        <li class="flex items-start" data-ps="src/pages/index.astro:9b5tpc"><span class="text-accent mr-3 font-bold mt-1" data-ps="src/pages/index.astro:m1wppe">—</span><span data-ps="src/pages/index.astro:m1wppd">Make one thing with your hands this month and give it away.</span></li>
+        <li class="flex items-start" data-ps="src/pages/index.astro:9b5tpd"><span class="text-accent mr-3 font-bold mt-1" data-ps="src/pages/index.astro:m1wppc">—</span><span data-ps="src/pages/index.astro:m1wppb">Take a real Sabbath — not an Instagram one.</span></li>
+        <li class="flex items-start" data-ps="src/pages/index.astro:9b5tpe"><span class="text-accent mr-3 font-bold mt-1" data-ps="src/pages/index.astro:m1wppa">—</span><span data-ps="src/pages/index.astro:m1wpp9">Sit somewhere quiet long enough that the noise of your own apparatus dies down, and you can hear what was always underneath it.</span></li>
+      </ul>
+    </div>
+  </Movement>
+
+  <Movement 
+    id="the-feast"
+    label="07 . THE FEAST"
+    title="🍞 The story doesn't end at recovery. It ends at a feast."
+    body=""
+    accordions={[
+      {
+        label: "IN SCRIPTURE — Come, all who thirst — and the river in the city",
+        content: "“Come, everyone who thirsts, come to the waters; and he who has no money, come, buy and eat!”<br/><br/>Isaiah 55:1<br/><br/>“Then the angel showed me the river of the water of life, bright as crystal, flowing from the throne... the leaves of the tree were for the healing of the nations.”<br/><br/>Revelation 22:1–2<br/><br/>Notice the economics in the first one: come buy, without money. The defining feature of the source is that it does not run on the logic of the market. The thirst that drove the whole long search ends at a river you could never have afforded and never had to."
+      }
+    ]}
+  >
+    <p class="mb-12" data-ps="src/pages/index.astro:b4j7wd">The Bible isn't, finally, a book of moral corrections. It's the story of a God who keeps re-integrating fragmented people — pulling each detached need back to its source — and it does not end with things merely repaired. It ends with more than Eden: a city that is also a garden that is also a temple, where God dwells with people, where the fountain runs down the middle of the street, and where the leaves of the tree are for the healing of the nations.</p>
+
+    <div class="space-y-6" data-ps="src/pages/index.astro:2b7xnn">
+      <div class="border-b border-foreground/10 pb-6" data-ps="src/pages/index.astro:2b7xno">
+        <p class="text-[17px] text-foreground" data-ps="src/pages/index.astro:b4j7wc"><strong class="font-semibold text-accent">Sinai</strong> The Law as integration scaffold — Sabbath holds rest, worship, family, body, and economy together in one practice.</p>
+      </div>
+      <div class="border-b border-foreground/10 pb-6" data-ps="src/pages/index.astro:2b7xnp">
+        <p class="text-[17px] text-foreground" data-ps="src/pages/index.astro:b4j7wb"><strong class="font-semibold text-accent">The Shema</strong> Heart, soul, and strength — the whole person loved into wholeness, no slot left out.</p>
+      </div>
+      <div class="border-b border-foreground/10 pb-6" data-ps="src/pages/index.astro:2b7xnq">
+        <p class="text-[17px] text-foreground" data-ps="src/pages/index.astro:b4j7wa"><strong class="font-semibold text-accent">Incarnation</strong> The Word became flesh. God refuses the body–soul split and moves into the neighborhood.</p>
+      </div>
+      <div class="border-b border-foreground/10 pb-6" data-ps="src/pages/index.astro:2b7xnr">
+        <p class="text-[17px] text-foreground" data-ps="src/pages/index.astro:b4j7w9"><strong class="font-semibold text-accent">The early church</strong> Teaching, table, prayer, property, home, meal, and gladness — every need filled by one integrated life together.</p>
+      </div>
+      <div class="pb-2" data-ps="src/pages/index.astro:2b7xns">
+        <p class="text-[17px] text-foreground" data-ps="src/pages/index.astro:tff0kh"><strong class="font-semibold text-accent">New Jerusalem</strong> A city that is a garden that is a temple, where God dwells with his people and the fountain never runs dry. Integration restored, and then some.</p>
+      </div>
+    </div>
+  </Movement>
+
+  <Objections />
+</BaseLayout>

@@ -1,0 +1,123 @@
+---
+import Container from '@/components/Container.astro';
+
+const slots = [
+  {
+    id: '01',
+    title: 'Connection',
+    caption: 'The need to be known by name in a room you keep coming back to.',
+    real: 'Friends on a couch at 1am, talking about nothing that matters and everything that does. The kitchen that fills with laughter on a Friday. A team that knows your jokes before you finish them. A neighbor who waves, and means it. Being missed when your chair is empty.',
+    echo: 'Four hundred followers; the number that never warms a room. Snapchat streaks, BeReal, muted group chats, parasocial streamers, follower counts, left on read, Close Friends stories.',
+    found: 'A standing table. A small group that notices your absence. A church you stay at long enough to be known. Connection is built by time in a place with the same faces — which is exactly what nothing can ship to you overnight.'
+  },
+  {
+    id: '02',
+    title: 'Rest',
+    caption: 'The need for your whole system to trust that it\'s safe to stop.',
+    real: 'Lying in the grass with nothing in your hand and nowhere to be. A walk where you never once look down. Being bored long enough that the noise settles and you can hear yourself again. A nap with the phone in another room. The deep exhale of a day that was allowed to actually end.',
+    echo: 'Three hours of scrolling that leaves you more tired than you started. doomscrolling in bed, Netflix autoplay, bed rotting, TikTok till 2am, YouTube rabbit holes, sleep-podcasts, "decompressing".',
+    found: 'A real Sabbath — one day where the work genuinely stops. Sleep protected like it\'s sacred, because it is. Rest is received, not consumed; it begins the moment you stop trying to manufacture it.'
+  },
+  {
+    id: '03',
+    title: 'Focus',
+    caption: 'The need for one thing to mean enough that you stay with it.',
+    real: 'An hour on something genuinely hard, and the strange joy on the other side of it. A book that pulls you under so far you forget the room. A song heard all the way through. A single open tab and a quiet mind. The thing you made because you didn\'t quit at the boring part.',
+    echo: 'Forty-seven seconds, then the switch; a whole day that ended before it began. tab-switching, 2× podcasts, study-with-me streams, hoarding Notion templates, "focus" playlists, energy drinks, phone every 47 sec.',
+    found: 'Long, undefended blocks of time. One craft pursued past the point of novelty. Depth is the reward for staying — and staying is a muscle the world is engineered to keep weak.'
+  },
+  {
+    id: '04',
+    title: 'Intimacy',
+    caption: 'The need to be fully seen, and not have them leave.',
+    real: 'Telling one person the thing you were sure they\'d judge — and finding out they didn\'t, and they stayed. Being known across years, through the parts you\'re not proud of. Someone who is still there after the hard conversation, holding your hand. Covenant: love that has decided, and doesn\'t keep its options open.',
+    echo: 'A companion who agrees with everything and risks nothing, because it isn\'t there. porn, AI girlfriends, endless swiping, situationships, sexting, sliding into DMs, trauma-dumping to strangers.',
+    found: 'One faithful friendship. A marriage that chose, and keeps choosing. A confessor who has heard the worst and not flinched. Intimacy is the fruit of risk plus time, and there is no shortcut that doesn\'t quietly remove one of them.'
+  },
+  {
+    id: '05',
+    title: 'Meaning',
+    caption: 'The need to pour yourself into something that would matter unwatched.',
+    real: 'Building something real and leaving it better than you found it. Raising a person. Serving something so much bigger than you that your name will be forgotten and you won\'t mind. Faith you\'d keep even if it cost you everything. Work that would still matter if no one ever saw it.',
+    echo: 'A personal brand with nothing underneath; the identity curated instead of lived. personal brand, hustle podcasts, rage-bait politics, doomscrolling the news, biohacking, "building in public", main-character energy.',
+    found: 'A vocation, a calling, a people to serve, a God to answer to. Meaning comes from being spent on something true — not from being seen doing it. The unwatched version is the real one.'
+  },
+  {
+    id: '06',
+    title: 'Mastery',
+    caption: 'The need to become genuinely good at something through your own hands.',
+    real: 'Six months on the same hard skill, and the day your hands finally know it without being told. A craft that is actually yours. Calluses, repetitions, slow obvious progress you can feel. Making one real thing, well, and giving it to someone who needed it.',
+    echo: 'A four-hundred-day streak that taught you nothing; the gear bought instead of the reps done. Duolingo streaks, watching pros stream, gym-app stats (no reps), endless how-to videos, buying the gear, idle/clicker games, tutorial hell.',
+    found: 'An apprenticeship. A workshop, a kitchen, a garden, an instrument. Competence is earned by embodied repetition — there is dopamine in the real thing too, but it\'s on the far side of the work, not before it.'
+  }
+];
+---
+
+<section id="what-you-want" class="py-[112px] px-6" data-ps="src/components/home/Slots.astro:slots">
+  <Container class="max-w-[768px]">
+    <div class="mb-6" data-ps="src/components/home/Slots.astro:31zvx2">
+      <p class="text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-muted-foreground" data-ps="src/components/home/Slots.astro:vj9ux">
+        — 03 . WHAT YOU WERE MADE TO WANT
+      </p>
+    </div>
+
+    <h2 class="text-[48px] font-serif leading-[1.1] mb-8 font-light tracking-tight" data-ps="src/components/home/Slots.astro:hv1575">
+      🍷 Inside you there are slots. They were the point.
+    </h2>
+
+    <p class="text-[18.88px] leading-[1.6] text-foreground mb-12" data-ps="src/components/home/Slots.astro:vj9uw">
+      Recurring needs — connection, rest, focus, intimacy, meaning, mastery — and slower ones that run on the scale of years, like purpose and transcendence. They aren't problems to be solved or hungers to be ashamed of. They're the design. You were built to be filled. Tap any slot to see the real thing it was made for.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-ps="src/components/home/Slots.astro:31zvx1">
+      {slots.map(slot => (
+        <div class="slot-card border border-foreground/15 rounded-lg p-6 bg-transparent hover:border-foreground/30 transition-all cursor-pointer group" data-ps="src/components/home/Slots.astro:31zvx0">
+          <div class="flex justify-between items-start mb-4" data-ps="src/components/home/Slots.astro:31zvwz">
+            <span class="text-[10px] font-mono text-muted-foreground uppercase tracking-widest" data-ps="src/components/home/Slots.astro:o4uxht">SLOT {slot.id}</span>
+            <span class="text-accent group-hover:translate-x-1 transition-transform" data-ps="src/components/home/Slots.astro:o4uxhs">→</span>
+          </div>
+          <h3 class="text-[20px] font-serif mb-2 text-foreground" data-ps="src/components/home/Slots.astro:hdzi28">{slot.title}</h3>
+          <p class="text-[14px] leading-relaxed text-muted-foreground" data-ps="src/components/home/Slots.astro:vj9uv">{slot.caption}</p>
+          
+          <div class="slot-content hidden mt-8 pt-8 border-t border-foreground/5 space-y-8 animate-fade-in" data-ps="src/components/home/Slots.astro:31zvwy">
+            <div data-ps="src/components/home/Slots.astro:31zvwx">
+              <h5 class="text-[10.24px] font-mono font-bold uppercase tracking-widest text-accent mb-3" data-ps="src/components/home/Slots.astro:cgybti">The real thing</h5>
+              <p class="text-[15px] leading-relaxed text-foreground" data-ps="src/components/home/Slots.astro:vj9uu">{slot.real}</p>
+            </div>
+            <div data-ps="src/components/home/Slots.astro:31zvww">
+              <h5 class="text-[10.24px] font-mono font-bold uppercase tracking-widest text-secondary mb-3" data-ps="src/components/home/Slots.astro:cgybtj">The thin echo</h5>
+              <p class="text-[15px] leading-relaxed text-muted-foreground" data-ps="src/components/home/Slots.astro:vj9ut">{slot.echo}</p>
+            </div>
+            <div data-ps="src/components/home/Slots.astro:31zvwv">
+              <h5 class="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-600 mb-3" data-ps="src/components/home/Slots.astro:cgybtk">Where it's actually found</h5>
+              <p class="text-[15px] leading-relaxed text-foreground">{slot.found}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </Container>
+</section>
+
+<script is:inline>
+  document.querySelectorAll('.slot-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const content = card.querySelector('.slot-content');
+      const isOpen = !content.classList.contains('hidden');
+      
+      // Close others in same grid? No, allow multiple.
+      content.classList.toggle('hidden');
+      card.classList.toggle('bg-foreground/[0.01]');
+    });
+  });
+</script>
+
+<style>
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
