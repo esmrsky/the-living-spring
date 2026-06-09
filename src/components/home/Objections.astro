@@ -1,58 +1,26 @@
----
-import Container from '@/components/Container.astro';
-
-const objections = [
-  {
-    id: 'religion',
-    title: 'This is just a nicer way of selling me the same religion.',
-    tag: 'FAITH - OR WHY IT, SINCE IT CAN\'T BE FORCED',
-    answer: 'Fair — so test it, don\'t take it. Warmth can absolutely be a manipulation, and you\'re right to flinch. So don\'t trust it as a pitch. Test it as a practice: put the thicker thing in the slot for a season and watch honestly. Does the ache actually quiet in a way the thin thing never managed — or not? That\'s a real test, and it can fail. If the integrated life leaves you just as hollow, the frame was wrong. It\'s asking you, not cornering you.'
-  },
-  {
-    id: 'god',
-    title: 'The good experiences don\'t get you to God.',
-    tag: 'COSMOS - AND WORTH SAYING PLAINLY',
-    answer: 'Correct, and worth saying plainly. Co-regulation, awe, flow, the warm table — these are available to anyone, and you can pursue integration as an atheist through community, craft, and rest. Nothing about a glad nervous system forces the cross. That the streams trace back to one source is a claim, made in the open — not a theorem the neuroscience proves. Take the first six movements if that\'s all you want; they stand. This guide thinks the seventh is where they finally hold together. But that\'s an invitation, not a proof.'
-  },
-  {
-    id: 'history',
-    title: 'You\'re romanticizing a past that was also brutal.',
-    tag: 'HISTORY - AND PRESERVING TRUTH',
-    answer: 'Guilty in places. The old integration was often un-chosen and sometimes oppressive — short lives, no exit, and the village that knew your name also ran it. Constraint can be a cage as easily as a scaffold. So the argument is not go back. It\'s that the unbundling cost us something real, and the pieces can be rebuilt — by choice, with the door left open. A table you can leave is not the same as a town you can\'t.'
-  },
-  {
-    id: 'addiction',
-    title: '“Taste and see” is useless to someone who\'s genuinely addicted.',
-    tag: 'YES - AND THIS ISN\'T A SUBSTITUTE FOR HELP',
-    answer: 'Yes — and this isn\'t a substitute for help. If your use has crossed the line where you can\'t stop and it\'s wrecking your life, this frame is a complement to real help, not a replacement for it. Get the help. The integration work is what you build alongside and after — not instead of. "You\'re homesick, not addicted" is a reframe to free most people from shame; it is not a diagnosis, and it should never talk anyone out of treatment they need.'
-  }
-];
----
-
-<section id="honest-objections" class="py-[112px] px-6 bg-background" data-ps="src/components/home/Objections.astro:objections">
-  <Container class="max-w-[544px]">
-    <h2 class="text-[48px] font-serif leading-[1.1] mb-12 font-light text-center" data-ps="src/components/home/Objections.astro:qk47mq">
-      🤔 The honest objections.
-    </h2>
-    
-    <p class="text-[18.88px] leading-[1.6] text-foreground mb-16 text-center" data-ps="src/components/home/Objections.astro:b5ruic">
-      Any frame this warm should make you suspicious — goodness can be a sales technique too. Here are the strongest arguments against everything above, with the most honest answers I can give, conceding what should be conceded.
-    </p>
-
-    <div class="space-y-12" data-ps="src/components/home/Objections.astro:1vaibt">
-      {objections.map(obj => (
-        <div class="border border-foreground/15 rounded-lg p-10 bg-transparent" data-ps="src/components/home/Objections.astro:1vaibs">
-          <h3 class="text-[24px] font-serif mb-4 text-foreground leading-tight italic" data-ps="src/components/home/Objections.astro:r15urn">
-            “{obj.title}”
-          </h3>
-          <p class="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-muted-foreground/60 mb-8 pb-4 border-b border-foreground/5" data-ps="src/components/home/Objections.astro:b5ruid">
-            {obj.tag}
-          </p>
-          <p class="text-[18px] leading-[1.6] text-muted-foreground" data-ps="src/components/home/Objections.astro:b5ruie">
-            {obj.answer}
-          </p>
-        </div>
-      ))}
+<!-- OBJECTIONS -->
+<section id="objections">
+  <div class="col">
+    <div class="eyebrow">Before you buy it</div>
+    <h2>🤔 The honest objections.</h2>
+    <p>Any frame this warm should make you suspicious — goodness can be a sales technique too. Here are the strongest arguments against everything above, with the most honest answers I can give, conceding what should be conceded.</p>
+    <div class="objections-list">
+      <div class="objection">
+        <p class="challenge">This is just a nicer way of selling me the same religion.</p>
+        <p class="reply"><span class="tag">Fair — so test it, don't take it</span>Warmth can absolutely be a manipulation, and you're right to flinch. So don't trust it as a pitch. Test it as a practice: put the thicker thing in the slot for a season and watch honestly. Does the ache actually quiet in a way the thin thing never managed — or not? That's a real test, and it can fail. If the integrated life leaves you just as hollow, the frame was wrong. It's asking you, not cornering you.</p>
+      </div>
+      <div class="objection">
+        <p class="challenge">The good experiences don't get you to God.</p>
+        <p class="reply"><span class="tag">Correct, and worth saying plainly</span>Co-regulation, awe, flow, the warm table — these are available to anyone, and you can pursue integration as an atheist through community, craft, and rest. Nothing about a glad nervous system <em>forces</em> the cross. That the streams trace back to one source is a claim, made in the open — not a theorem the neuroscience proves. Take the first six movements if that's all you want; they stand. This guide thinks the seventh is where they finally hold together. But that's an invitation, not a proof.</p>
+      </div>
+      <div class="objection">
+        <p class="challenge">You're romanticizing a past that was also brutal.</p>
+        <p class="reply"><span class="tag">Guilty in places</span>The old integration was often un-chosen and sometimes oppressive — short lives, no exit, and the village that knew your name also ran it. Constraint can be a cage as easily as a scaffold. So the argument is not <em>go back</em>. It's that the unbundling cost us something real, and the pieces can be rebuilt — by choice, with the door left open. A table you can leave is not the same as a town you can't.</p>
+      </div>
+      <div class="objection">
+        <p class="challenge">"Taste and see" is useless to someone who's genuinely addicted.</p>
+        <p class="reply"><span class="tag">Yes — and this isn't a substitute for help</span>If your use has crossed the line where you can't stop and it's wrecking your life, this frame is a complement to real help, not a replacement for it. Get the help. The integration work is what you build alongside and after — not instead of. "You're homesick, not addicted" is a reframe to free most people from shame; it is not a diagnosis, and it should never talk anyone out of treatment they need.</p>
+      </div>
     </div>
-  </Container>
+  </div>
 </section>

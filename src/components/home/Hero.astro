@@ -1,75 +1,14 @@
----
-import Container from '@/components/Container.astro';
-
-interface Props {
-  meta: string;
-  title: string;
-  subtitle: string;
-  accent: string;
-  description: string;
-}
-
-const { meta, title, subtitle, accent, description } = Astro.props;
----
-
-<section id="hero" class="pt-[144px] pb-[96px] px-6" data-ps="src/components/home/Hero.astro:hero">
-  <Container class="max-w-[1100px] text-center">
-    <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-muted-foreground/80 mb-12 animate-fade-in" data-ps="src/components/home/Hero.astro:ijv6zi">
-      {meta}
-    </p>
-    
-    <div class="max-w-[736px] mx-auto mb-12" data-ps="src/components/home/Hero.astro:ecxgfb">
-      <h1 class="text-h1 font-light leading-[1.05] mb-8 animate-fade-in-up" data-ps="src/components/home/Hero.astro:p3vdzm">
-        {title.split(' ').map((word, i) => (
-          word.toLowerCase().includes('full') 
-            ? <span class="text-accent italic font-semibold" data-ps={`src/components/home/Hero.astro:z1i1wf-${i}`}>{word}</span>
-            : <span data-ps={`src/components/home/Hero.astro:3f6ipl-${i}`}>{word} </span>
-        ))}
-      </h1>
-      
-      <p class="text-[27.2px] leading-[1.45] font-serif text-foreground mb-8 animate-fade-in-up delay-100" data-ps="src/components/home/Hero.astro:ijv6zh">
-        {subtitle}
-      </p>
-
-      <p class="text-[16px] font-mono font-medium tracking-[0.05em] text-accent uppercase mb-10 animate-fade-in-up delay-200" data-ps="src/components/home/Hero.astro:ijv6zg">
-        {accent}
-      </p>
-
-      <p class="text-[18px] leading-[1.6] text-muted-foreground max-w-[580px] mx-auto animate-fade-in-up delay-300" data-ps="src/components/home/Hero.astro:ijv6zf">
-        {description}
-      </p>
+<section class="hero" id="top">
+  <div class="col">
+    <div class="eyebrow">A field guide to fullness · MMXXVI</div>
+    <h1 class="hero-title">You were made<br>to be <em>full</em>.</h1>
+    <p class="hero-thesis">Not by managing your needs one app at a time — but by being filled, all at once, from a source that doesn't run dry.</p>
+    <p class="hero-flag">There is a spring under everything you have ever wanted.</p>
+    <p class="hero-sub">This starts with the ache you already know — the looking that never quite lands — and walks toward the thing it was always pointing at. Read the short version straight through. Open the panels when you want the verses, the picture, and the full frame.</p>
+    <div class="hero-meta">
+      <span><b>Seven movements</b></span>
+      <span>≈ 8 min · longer if you open it all</span>
+      <span>Tap “Open all” for the full text</span>
     </div>
-
-    <div class="mt-20 flex flex-col items-center gap-2 animate-fade-in delay-500" data-ps="src/components/home/Hero.astro:ecxgfc">
-      <p class="text-[10px] font-mono uppercase tracking-[0.15em] text-muted-foreground/60" data-ps="src/components/home/Hero.astro:ijv6ze">
-        SEVEN MOVEMENTS ≈ 8 MIN · LONGER IF YOU OPEN IT ALL
-      </p>
-      <p class="text-[10px] font-mono uppercase tracking-[0.15em] text-muted-foreground/60" data-ps="src/components/home/Hero.astro:ijv6zd">
-        TAP "OPEN ALL" FOR THE FULL TEXT
-      </p>
-    </div>
-  </Container>
+  </div>
 </section>
-
-<style>
-  .animate-fade-in {
-    animation: fadeIn 1s ease-out forwards;
-  }
-  .animate-fade-in-up {
-    opacity: 0;
-    animation: fadeInUp 1s ease-out forwards;
-  }
-  .delay-100 { animation-delay: 0.1s; }
-  .delay-200 { animation-delay: 0.2s; }
-  .delay-300 { animation-delay: 0.3s; }
-  .delay-500 { animation-delay: 0.5s; }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-</style>
